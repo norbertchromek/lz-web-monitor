@@ -1,0 +1,80 @@
+name: LZ web monitor
+
+on:
+  schedule:
+    - cron: '17 * * * *'         # hourly check (script runs it 7:00-23:59 Europe/Bratislava)
+    - cron: '39 4,5,6,7 * * *'   # daily deep check (script runs it once, first fire at 6:00-9:59 local)
+    - cron: '23 3 1 * *'         # monthly keepalive (re-enables the workflow, see README)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Check to run'
+        type: choice
+        options: [hourly, deep, weekly]
+        default: hourly
+      simulate:
+        description: 'down = add a non-existing page to the page list'
+        type: choice
+        options: [none, down]
+        default: none
+      dry_run:
+        description: 'Do not send e-mails and do not write state'
+        type: boolean
+        default: false
+      ignore_hours:
+        description: 'Run the hourly check outside 7:00-23:59'
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  monitor:
+    if: github.event.schedule != '23 3 1 * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write   # state branch
+    concurrency:
+      group: lz-monitor
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+      - name: Monitor
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_SIMULATE: ${{ inputs.simulate }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_IGNORE_HOURS: ${{ inputs.ignore_hours }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          HOURLY_UNTIL: ${{ vars.HOURLY_UNTIL }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: |
+          args=()
+          if [ -z "$EVENT_SCHEDULE" ]; then
+            args+=(--mode "${INPUT_MODE:-hourly}" --simulate "${INPUT_SIMULATE:-none}")
+            [ "$INPUT_DRY_RUN" = "true" ] && args+=(--dry-run)
+            [ "$INPUT_IGNORE_HOURS" = "true" ] && args+=(--ignore-hours)
+          fi
+          python3 monitor.py "${args[@]}"
+
+  keepalive:
+    if: github.event.schedule == '23 3 1 * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/monitor.yml/enable"
