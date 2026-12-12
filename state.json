@@ -1,0 +1,21 @@
+{
+ "open_problem": {
+  "type": "nedostupny",
+  "mode": "hourly",
+  "first_seen": "2026-12-12T18:19:43Z",
+  "last_alert_at": "2026-12-12T18:19:43Z"
+ },
+ "hourly_ok_streak": 0,
+ "last_deep_date": null,
+ "last_recovery_at": null,
+ "last_heartbeat_date": "2026-12-07",
+ "week": {
+  "week_start": "2026-12-12T18:19:43Z",
+  "hourly_runs": 0,
+  "deep_runs": 0,
+  "problems": 1,
+  "alerts": 1,
+  "aborted_runs": 0,
+  "hourly_run_times": []
+ }
+}
