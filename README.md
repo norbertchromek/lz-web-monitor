@@ -65,6 +65,8 @@ decides by Europe/Bratislava time; no change is needed for daylight saving time.
 | `39 4,5,6,7 * * *` | deep |
 | `23 3 1 * *` | keepalive |
 
+After the repository is created, GitHub can take a few hours before the first scheduled run fires.
+
 The mode is chosen by the exact cron string; a deep fire never runs the hourly check and vice versa.
 The monitor job uses the concurrency group `lz-monitor` without cancelling: runs never overlap, but GitHub keeps
 only one pending run, so a newer pending run replaces an older queued one.
