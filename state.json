@@ -1,20 +1,15 @@
 {
- "open_problem": {
-  "type": "nedostupny",
-  "mode": "hourly",
-  "first_seen": "2026-12-12T18:19:43Z",
-  "last_alert_at": "2026-12-12T18:19:43Z"
- },
- "hourly_ok_streak": 1,
+ "open_problem": null,
+ "hourly_ok_streak": 2,
  "last_deep_date": null,
- "last_recovery_at": null,
+ "last_recovery_at": "2026-12-12T18:31:44Z",
  "last_heartbeat_date": "2026-12-07",
  "week": {
   "week_start": "2026-12-12T18:19:43Z",
   "hourly_runs": 0,
   "deep_runs": 0,
   "problems": 2,
-  "alerts": 1,
+  "alerts": 2,
   "aborted_runs": 0,
   "hourly_run_times": []
  }
