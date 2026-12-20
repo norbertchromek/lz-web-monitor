@@ -5,13 +5,13 @@
   "first_seen": "2026-12-20T07:59:58Z",
   "last_alert_at": "2026-12-20T07:59:58Z"
  },
- "hourly_ok_streak": 0,
+ "hourly_ok_streak": 1,
  "last_deep_date": null,
  "last_recovery_at": "2026-12-12T18:31:44Z",
  "last_heartbeat_date": "2026-12-14",
  "week": {
   "week_start": "2026-12-14T15:35:28Z",
-  "hourly_runs": 15,
+  "hourly_runs": 16,
   "deep_runs": 0,
   "problems": 1,
   "alerts": 1,
@@ -31,7 +31,8 @@
    "2026-12-19T15:52:17Z",
    "2026-12-19T19:48:05Z",
    "2026-12-19T22:59:11Z",
-   "2026-12-20T07:59:58Z"
+   "2026-12-20T07:59:58Z",
+   "2026-12-20T14:27:32Z"
   ]
  }
 }
