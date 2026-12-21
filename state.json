@@ -1,18 +1,19 @@
 {
  "open_problem": null,
- "hourly_ok_streak": 3,
+ "hourly_ok_streak": 4,
  "last_deep_date": null,
  "last_recovery_at": "2026-12-20T19:17:12Z",
  "last_heartbeat_date": "2026-12-21",
  "week": {
   "week_start": "2026-12-21T05:27:21Z",
-  "hourly_runs": 1,
+  "hourly_runs": 2,
   "deep_runs": 0,
   "problems": 0,
   "alerts": 0,
   "aborted_runs": 0,
   "hourly_run_times": [
-   "2026-12-21T14:59:59Z"
+   "2026-12-21T14:59:59Z",
+   "2026-12-21T22:35:06Z"
   ]
  }
 }
