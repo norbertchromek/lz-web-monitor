@@ -1,12 +1,12 @@
 {
  "open_problem": null,
- "hourly_ok_streak": 30,
+ "hourly_ok_streak": 31,
  "last_deep_date": null,
  "last_recovery_at": "2026-12-20T19:17:12Z",
  "last_heartbeat_date": "2026-12-28",
  "week": {
   "week_start": "2026-12-28T08:01:34Z",
-  "hourly_runs": 11,
+  "hourly_runs": 12,
   "deep_runs": 0,
   "problems": 0,
   "alerts": 0,
@@ -22,7 +22,8 @@
    "2026-12-31T10:42:11Z",
    "2026-12-31T18:40:02Z",
    "2027-01-01T08:10:12Z",
-   "2027-01-01T16:37:43Z"
+   "2027-01-01T16:37:43Z",
+   "2027-01-01T22:41:36Z"
   ]
  }
 }
